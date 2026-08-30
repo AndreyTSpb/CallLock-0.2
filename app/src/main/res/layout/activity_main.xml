@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink" />
+
+        <TextView
+            android:id="@+id/tvVersion"
+            style="@style/Status"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+        <TextView style="@style/Section" android:text="@string/section_main" />
+
+        <Switch
+            android:id="@+id/swEnabled"
+            style="@style/Toggle"
+            android:saveEnabled="false"
+            android:text="@string/sw_enabled" />
+
+        <Switch
+            android:id="@+id/swOutgoing"
+            style="@style/Toggle"
+            android:saveEnabled="false"
+            android:text="@string/sw_outgoing" />
+
+        <Switch
+            android:id="@+id/swIncoming"
+            style="@style/Toggle"
+            android:saveEnabled="false"
+            android:text="@string/sw_incoming" />
+
+        <Switch
+            android:id="@+id/swRelock"
+            style="@style/Toggle"
+            android:saveEnabled="false"
+            android:text="@string/sw_relock" />
+
+        <Switch
+            android:id="@+id/swWake"
+            style="@style/Toggle"
+            android:saveEnabled="false"
+            android:text="@string/sw_wake" />
+
+        <Switch
+            android:id="@+id/swPersistent"
+            style="@style/Toggle"
+            android:saveEnabled="false"
+            android:text="@string/sw_persistent" />
+
+        <TextView style="@style/Section" android:text="@string/section_delays" />
+
+        <LinearLayout style="@style/FieldRow">
+            <TextView style="@style/FieldLabel" android:text="@string/lbl_out" />
+            <EditText
+                android:id="@+id/etOut"
+                style="@style/FieldInput"
+                android:importantForAutofill="no"
+                android:hint="5" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/FieldRow">
+            <TextView style="@style/FieldLabel" android:text="@string/lbl_in" />
+            <EditText
+                android:id="@+id/etIn"
+                style="@style/FieldInput"
+                android:importantForAutofill="no"
+                android:hint="2" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/FieldRow">
+            <TextView style="@style/FieldLabel" android:text="@string/lbl_relock" />
+            <EditText
+                android:id="@+id/etRelock"
+                style="@style/FieldInput"
+                android:importantForAutofill="no"
+                android:hint="4" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSaveDelays"
+            style="@style/Action"
+            android:text="@string/btn_save_delays" />
+
+        <Button
+            android:id="@+id/btnTest"
+            style="@style/Action"
+            android:text="@string/btn_test" />
+
+        <TextView style="@style/Section" android:text="@string/section_check" />
+
+        <TextView android:id="@+id/tvPerm" style="@style/Status" />
+
+        <Button
+            android:id="@+id/btnPerm"
+            style="@style/Action"
+            android:text="@string/btn_perm" />
+
+        <TextView android:id="@+id/tvAdmin" style="@style/Status" />
+
+        <Button
+            android:id="@+id/btnAdmin"
+            style="@style/Action"
+            android:text="@string/btn_admin_on" />
+
+        <TextView android:id="@+id/tvBattery" style="@style/Status" />
+
+        <Button
+            android:id="@+id/btnBattery"
+            style="@style/Action"
+            android:text="@string/btn_battery" />
+
+        <TextView android:id="@+id/tvPowerBtn" style="@style/Status" />
+
+        <Button
+            android:id="@+id/btnPowerBtn"
+            style="@style/Action"
+            android:text="@string/btn_power" />
+
+        <TextView android:id="@+id/tvProximity" style="@style/Status" />
+
+        <TextView android:id="@+id/tvKeyguard" style="@style/Status" />
+
+        <TextView style="@style/Section" android:text="@string/section_journal" />
+
+        <TextView
+            android:id="@+id/tvJournalPath"
+            style="@style/Status"
+            android:textSize="10sp"
+            android:textColor="@color/muted"
+            android:typeface="monospace" />
+
+        <TextView
+            android:id="@+id/tvJournal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/journal_bg"
+            android:padding="8dp"
+            android:textSize="10sp"
+            android:textColor="@color/ink"
+            android:typeface="monospace" />
+
+        <Button
+            android:id="@+id/btnRefresh"
+            style="@style/Action"
+            android:text="@string/btn_refresh" />
+
+        <Button
+            android:id="@+id/btnCopy"
+            style="@style/Action"
+            android:text="@string/btn_copy" />
+
+        <Button
+            android:id="@+id/btnClear"
+            style="@style/Action"
+            android:text="@string/btn_clear" />
+
+        <TextView style="@style/Section" android:text="@string/section_danger" />
+
+        <Button
+            android:id="@+id/btnAdminOff"
+            style="@style/Action"
+            android:text="@string/btn_admin_off" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+
+    </LinearLayout>
+</ScrollView>

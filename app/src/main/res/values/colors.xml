@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#2F49C9</color>
+    <color name="bg">#FFFFFF</color>
+    <color name="ink">#16191D</color>
+    <color name="muted">#79838E</color>
+    <color name="ok">#1C6547</color>
+    <color name="bad">#B3261E</color>
+    <color name="warn">#96570A</color>
+    <color name="journal_bg">#F2F4F6</color>
+</resources>

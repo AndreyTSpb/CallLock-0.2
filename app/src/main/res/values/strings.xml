@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CallLock</string>
+
+    <string name="admin_description">Позволяет гасить экран во время разговора, чтобы щека не нажимала кнопки. Другие возможности администратора не используются.</string>
+
+    <string name="notif_channel">Защита во время звонка</string>
+    <string name="notif_title">Разговор</string>
+    <string name="notif_text">Экран будет заблокирован</string>
+    <string name="notif_title_idle">CallLock на посту</string>
+    <string name="notif_text_idle">Жду звонка</string>
+
+    <string name="section_main">Основное</string>
+    <string name="section_check">Проверка устройства</string>
+    <string name="section_journal">Журнал событий</string>
+    <string name="section_danger">Перед удалением</string>
+
+    <string name="sw_enabled">Блокировать во время звонков</string>
+    <string name="sw_outgoing">Блокировать исходящие</string>
+    <string name="sw_incoming">Блокировать входящие (после ответа)</string>
+    <string name="sw_relock">Снова блокировать после пробуждения</string>
+    <string name="sw_wake">Включать экран после звонка</string>
+    <string name="sw_persistent">Работать постоянно (значок в шторке)</string>
+
+    <string name="section_delays">Задержки, секунды</string>
+    <string name="lbl_out">Исходящий: гасить через</string>
+    <string name="lbl_in">Входящий: гасить через</string>
+    <string name="lbl_relock">Повтор после пробуждения через</string>
+    <string name="btn_save_delays">Сохранить задержки</string>
+    <string name="toast_saved">Задержки сохранены</string>
+
+    <string name="btn_perm">Выдать разрешение на телефон</string>
+    <string name="btn_admin_on">Включить администратора устройства</string>
+    <string name="btn_admin_off">Отключить администратора</string>
+    <string name="btn_battery">Отключить экономию батареи</string>
+    <string name="btn_power">Открыть спец. возможности</string>
+    <string name="btn_test">Тест: заблокировать через 3 секунды</string>
+    <string name="btn_refresh">Обновить</string>
+    <string name="btn_clear">Очистить</string>
+    <string name="btn_copy">Копировать журнал</string>
+
+    <string name="toast_test">Блокировка через 3 секунды…</string>
+    <string name="toast_copied">Журнал скопирован</string>
+    <string name="toast_need_admin">Сначала включите администратора устройства</string>
+    <string name="toast_no_screen">Не удалось открыть этот экран настроек</string>
+</resources>
