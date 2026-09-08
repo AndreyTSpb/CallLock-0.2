@@ -138,6 +138,12 @@
 
         <TextView style="@style/Section" android:text="@string/section_journal" />
 
+        <Switch
+            android:id="@+id/swDebug"
+            style="@style/Toggle"
+            android:saveEnabled="false"
+            android:text="@string/sw_debug" />
+
         <TextView
             android:id="@+id/tvJournalPath"
             style="@style/Status"

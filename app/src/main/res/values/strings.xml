@@ -21,6 +21,9 @@
     <string name="sw_relock">Снова блокировать после пробуждения</string>
     <string name="sw_wake">Включать экран после звонка</string>
     <string name="sw_persistent">Работать постоянно (значок в шторке)</string>
+    <string name="sw_debug">Вести подробный журнал</string>
+    <string name="debug_on">сбор подробного журнала включён</string>
+    <string name="debug_off">сбор подробного журнала выключен</string>
 
     <string name="section_delays">Задержки, секунды</string>
     <string name="lbl_out">Исходящий: гасить через</string>

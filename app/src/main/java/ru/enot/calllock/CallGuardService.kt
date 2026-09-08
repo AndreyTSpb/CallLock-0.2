@@ -111,12 +111,12 @@ class CallGuardService : Service() {
                 // сервиса — значит прошлый звонок закончился, пока процесс был
                 // убит, и IDLE до нас не дошёл. Считаем это новым звонком.
                 if (state == IDLE || wanted) return false
-                Journal.log(
+                Journal.always(
                     ctx,
                     "повтор " + state + " без активного сервиса — считаю новым звонком (" + source + ")"
                 )
             } else {
-                Journal.log(ctx, "переход " + prev + " -> " + state + "  (" + source + ")")
+                Journal.always(ctx, "переход " + prev + " -> " + state + "  (" + source + ")")
             }
 
             lastDeliverAt = now
@@ -210,7 +210,7 @@ class CallGuardService : Service() {
                 }
                 true
             } catch (e: Exception) {
-                Journal.log(ctx, "не удалось запустить сервис: " + e)
+                Journal.always(ctx, "не удалось запустить сервис: " + e)
                 false
             }
         }
@@ -248,7 +248,7 @@ class CallGuardService : Service() {
     override fun onCreate() {
         super.onCreate()
         prefs = Prefs(this)
-        Journal.log(this, "сервис запущен")
+        Journal.always(this, "сервис запущен")
         registerScreen()
         registerTelephony()
     }
@@ -324,7 +324,7 @@ class CallGuardService : Service() {
         if (callIsOver() || prefs.lastState != OFFHOOK) return false
 
         direction = prefs.lastDirection
-        Journal.log(this, "разговор продолжается (" + direction + "), восстанавливаю охрану")
+        Journal.always(this, "разговор продолжается (" + direction + "), восстанавливаю охрану")
         startGuard()
         return guarding
     }
@@ -342,7 +342,7 @@ class CallGuardService : Service() {
         if (callIsOver()) {
             idleTicks++
             if (idleTicks >= 2) {
-                Journal.log(this, "сторож: звонка нет — снимаю охрану")
+                Journal.always(this, "сторож: звонка нет — снимаю охрану")
                 stopGuard("звонка нет (сторож)")
                 standDown(lastStartId)
                 return
@@ -382,7 +382,7 @@ class CallGuardService : Service() {
         if (wanted && !callIsOver()) {
             // Диагностика гонки: старый экземпляр умирает уже после того,
             // как начался следующий звонок.
-            Journal.log(this, "ВНИМАНИЕ: сервис уничтожен во время активного звонка")
+            Journal.always(this, "ВНИМАНИЕ: сервис уничтожен во время активного звонка")
         }
         // Сервис могли убить и не через ACTION_STOP — прибираемся здесь тоже.
         stopGuard("сервис уничтожен")
@@ -399,7 +399,7 @@ class CallGuardService : Service() {
     private fun recheckCall() {
         if (destroyed) return
         if (callIsOver()) {
-            Journal.log(this, "звонок действительно завершён — охрану не включаю")
+            Journal.always(this, "звонок действительно завершён — охрану не включаю")
             stopGuard("звонка нет")
             standDown(lastStartId)
         } else {
@@ -466,7 +466,7 @@ class CallGuardService : Service() {
             return
         }
         if (!locker.isReady(this)) {
-            Journal.log(this, "блокировка недоступна: " + locker.readyProblem(this))
+            Journal.always(this, "блокировка недоступна: " + locker.readyProblem(this))
             return
         }
 
@@ -477,7 +477,7 @@ class CallGuardService : Service() {
         handler.removeCallbacks(watchdogTask)
         handler.postDelayed(watchdogTask, WATCHDOG_MS)
         val delay = if (direction == DIR_OUT) prefs.delayOutgoingMs else prefs.delayIncomingMs
-        Journal.log(this, "разговор (" + direction + "), блокировка через " + delay + " мс")
+        Journal.always(this, "разговор (" + direction + "), блокировка через " + delay + " мс")
         schedule(delay)
     }
 
@@ -521,10 +521,10 @@ class CallGuardService : Service() {
             // Права могли отобрать прямо во время разговора.
             failedLocks++
             if (failedLocks >= MAX_LOCK_FAILURES) {
-                Journal.log(this, "блокировка не работает, сдаюсь до конца звонка")
+                Journal.always(this, "блокировка не работает, сдаюсь до конца звонка")
                 stopGuard("блокировка недоступна")
             } else {
-                Journal.log(this, "блокировка не удалась (" + failedLocks + "), повтор через секунду")
+                Journal.always(this, "блокировка не удалась (" + failedLocks + "), повтор через секунду")
                 schedule(1000L)
             }
         }
@@ -541,7 +541,7 @@ class CallGuardService : Service() {
             wl.acquire(3000L)
             Journal.log(this, "экран разбужен после звонка")
         } catch (e: Exception) {
-            Journal.log(this, "не удалось разбудить экран: " + e)
+            Journal.always(this, "не удалось разбудить экран: " + e)
         }
     }
 
@@ -651,7 +651,7 @@ class CallGuardService : Service() {
             telephony = tm
             phoneListener = l
         } catch (e: Exception) {
-            Journal.log(
+            Journal.always(
                 this,
                 "ВНИМАНИЕ: слушатель телефонии недоступен, сервис не сможет " +
                     "остановиться сам: " + e
@@ -689,7 +689,7 @@ class CallGuardService : Service() {
         } catch (e: Exception) {
             // Не выйти в foreground — значит система вот-вот убьёт процесс.
             // Уходим сами и тихо.
-            Journal.log(this, "не удалось выйти в foreground: " + e)
+            Journal.always(this, "не удалось выйти в foreground: " + e)
             false
         }
     }

@@ -38,7 +38,37 @@ object Journal {
         return File(dir, "journal.log")
     }
 
+    @Volatile
+    private var verbose: Boolean? = null
+
+    /** Вызывается с экрана, когда галочку переключили. */
+    fun setVerbose(value: Boolean) {
+        verbose = value
+    }
+
+    private fun isVerbose(ctx: Context): Boolean {
+        val cached = verbose
+        if (cached != null) return cached
+        val value = Prefs(ctx).debugLog
+        verbose = value
+        return value
+    }
+
+    /** Подробная хроника. Пишется, только когда сбор журнала включён. */
     fun log(ctx: Context, message: String) {
+        if (!isVerbose(ctx)) return
+        write(ctx, message)
+    }
+
+    /**
+     * Важное: ошибки, смена прав, изменение настроек. Пишется всегда,
+     * независимо от галочки — иначе потом не с чем будет разбираться.
+     */
+    fun always(ctx: Context, message: String) {
+        write(ctx, message)
+    }
+
+    private fun write(ctx: Context, message: String) {
         // Время берём здесь, а не в фоне, иначе порядок строк поедет.
         // SimpleDateFormat не потокобезопасен — форматируем под замком.
         val line = synchronized(stamp) { stamp.format(Date()) } + "  " + message

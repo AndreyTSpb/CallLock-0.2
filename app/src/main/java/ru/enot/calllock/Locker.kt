@@ -48,13 +48,13 @@ object AdminLocker : Locker {
     override fun lock(ctx: Context): Boolean {
         return try {
             dpm(ctx).lockNow()
-            Journal.log(ctx, "lockNow() выполнен")
+            Journal.always(ctx, "lockNow() выполнен")
             true
         } catch (e: SecurityException) {
-            Journal.log(ctx, "lockNow() отказано: " + e.message)
+            Journal.always(ctx, "lockNow() отказано: " + e.message)
             false
         } catch (e: Exception) {
-            Journal.log(ctx, "lockNow() ошибка: " + e)
+            Journal.always(ctx, "lockNow() ошибка: " + e)
             false
         }
     }
@@ -63,7 +63,7 @@ object AdminLocker : Locker {
         try {
             dpm(ctx).removeActiveAdmin(component(ctx))
         } catch (e: Exception) {
-            Journal.log(ctx, "не удалось отключить администратора: " + e)
+            Journal.always(ctx, "не удалось отключить администратора: " + e)
         }
     }
 }

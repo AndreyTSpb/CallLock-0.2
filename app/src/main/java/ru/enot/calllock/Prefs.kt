@@ -39,6 +39,14 @@ class Prefs(ctx: Context) {
         get() = sp.getBoolean("persistent", true)
         set(v) = sp.edit().putBoolean("persistent", v).apply()
 
+    /**
+     * Подробный журнал. Выключенный не заглушает всё: ошибки и важные
+     * события пишутся всегда, иначе разбирать будущие сбои будет не по чему.
+     */
+    var debugLog: Boolean
+        get() = sp.getBoolean("debug_log", true)
+        set(v) = sp.edit().putBoolean("debug_log", v).apply()
+
     var wakeOnCallEnd: Boolean
         get() = sp.getBoolean("wake_on_end", false)
         set(v) = sp.edit().putBoolean("wake_on_end", v).apply()

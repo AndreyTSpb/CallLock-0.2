@@ -7,11 +7,11 @@ import android.content.Intent
 class LockAdminReceiver : DeviceAdminReceiver() {
 
     override fun onEnabled(context: Context, intent: Intent) {
-        Journal.log(context, "администратор устройства включён")
+        Journal.always(context, "администратор устройства включён")
     }
 
     override fun onDisabled(context: Context, intent: Intent) {
-        Journal.log(context, "администратор устройства отключён")
+        Journal.always(context, "администратор устройства отключён")
     }
 
     override fun onDisableRequested(context: Context, intent: Intent): CharSequence {

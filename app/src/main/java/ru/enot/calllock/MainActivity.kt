@@ -34,6 +34,7 @@ class MainActivity : Activity() {
     private lateinit var swRelock: Switch
     private lateinit var swWake: Switch
     private lateinit var swPersistent: Switch
+    private lateinit var swDebug: Switch
 
     private lateinit var etOut: EditText
     private lateinit var etIn: EditText
@@ -64,6 +65,7 @@ class MainActivity : Activity() {
         swRelock = findViewById(R.id.swRelock)
         swWake = findViewById(R.id.swWake)
         swPersistent = findViewById(R.id.swPersistent)
+        swDebug = findViewById(R.id.swDebug)
 
         etOut = findViewById(R.id.etOut)
         etIn = findViewById(R.id.etIn)
@@ -100,6 +102,14 @@ class MainActivity : Activity() {
             else CallGuardService.requestStop(this, disarm = false)
         }
 
+        bind(swDebug, "подробный журнал") {
+            prefs.debugLog = it
+            Journal.setVerbose(it)
+            // Отметку пишем через always, иначе выключение журнала не
+            // оставило бы следа именно там, где он потом понадобится.
+            Journal.always(this, getString(if (it) R.string.debug_on else R.string.debug_off))
+        }
+
         findViewById<Button>(R.id.btnSaveDelays).setOnClickListener { saveDelays() }
         findViewById<Button>(R.id.btnTest).setOnClickListener { runTest() }
         btnPerm.setOnClickListener { askPermission() }
@@ -123,7 +133,7 @@ class MainActivity : Activity() {
             ui.postDelayed({ refresh() }, 400)
         }
 
-        tvVersion.text = "версия 0.3"
+        tvVersion.text = "версия " + installedVersion()
     }
 
     override fun onResume() {
@@ -154,7 +164,7 @@ class MainActivity : Activity() {
             // игнорируем, иначе настройки перезаписываются сами собой.
             if (!uiReady) return@OnCheckedChangeListener
             apply(checked)
-            Journal.log(this, "настройка «" + name + "» -> " + checked)
+            Journal.always(this, "настройка «" + name + "» -> " + checked)
         }
         sw.tag = listener
         sw.setOnCheckedChangeListener(listener)
@@ -168,6 +178,7 @@ class MainActivity : Activity() {
         setChecked(swRelock, prefs.relock)
         setChecked(swWake, prefs.wakeOnCallEnd)
         setChecked(swPersistent, prefs.persistent)
+        setChecked(swDebug, prefs.debugLog)
 
         val perm = Diagnostics.hasPhonePermission(this)
         mark(tvPerm, "Разрешение на телефон", perm, if (perm) "выдано" else "не выдано")
@@ -263,7 +274,7 @@ class MainActivity : Activity() {
         prefs.delayIncomingSec = read(etIn, prefs.delayIncomingSec)
         prefs.relockSec = read(etRelock, prefs.relockSec)
         showDelays()
-        Journal.log(
+        Journal.always(
             this,
             "задержки: исходящий " + prefs.delayOutgoingSec +
                 " с, входящий " + prefs.delayIncomingSec +
@@ -274,6 +285,16 @@ class MainActivity : Activity() {
 
     private fun read(field: EditText, fallback: Int): Int {
         return field.text.toString().trim().toIntOrNull() ?: fallback
+    }
+
+    /** Версия у системы, а не из кода — так она всегда соответствует APK. */
+    private fun installedVersion(): String {
+        return try {
+            @Suppress("DEPRECATION")
+            packageManager.getPackageInfo(packageName, 0).versionName ?: "?"
+        } catch (e: Exception) {
+            "?"
+        }
     }
 
     private fun runTest() {
@@ -326,7 +347,7 @@ class MainActivity : Activity() {
             true
         } catch (e: Exception) {
             if (!silent) toast(getString(R.string.toast_no_screen))
-            Journal.log(this, "не удалось открыть экран настроек: " + e)
+            Journal.always(this, "не удалось открыть экран настроек: " + e)
             false
         }
     }

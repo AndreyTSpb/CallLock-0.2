@@ -15,7 +15,7 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
         Prefs(context).lastState = CallGuardService.IDLE
         CallGuardService.forget()
-        Journal.log(context, "устройство загружено, приложение получило BOOT_COMPLETED")
+        Journal.always(context, "устройство загружено, приложение получило BOOT_COMPLETED")
         CallGuardService.ensureRunning(context)
     }
 }
