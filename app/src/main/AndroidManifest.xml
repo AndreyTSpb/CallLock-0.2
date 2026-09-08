@@ -31,6 +31,11 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false"
+            android:label="@string/btn_about" />
+
         <service
             android:name=".CallGuardService"
             android:exported="false" />

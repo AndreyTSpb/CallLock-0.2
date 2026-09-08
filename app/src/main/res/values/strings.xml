@@ -43,4 +43,22 @@
     <string name="toast_copied">Журнал скопирован</string>
     <string name="toast_need_admin">Сначала включите администратора устройства</string>
     <string name="toast_no_screen">Не удалось открыть этот экран настроек</string>
+
+    <string name="btn_about">О программе</string>
+
+    <string name="about_version">Версия %1$s</string>
+    <string name="about_what">Гасит и блокирует экран во время разговора, чтобы щека не нажимала кнопки. Сделано для Qin F22 на Android 11, где датчик приближения работает ненадёжно.</string>
+    <string name="about_author_title">Автор</string>
+    <string name="about_author">Андрей (AndreyTSpb)</string>
+    <string name="about_copyright">© 2026 Андрей (AndreyTSpb)</string>
+    <string name="about_source_title">Исходный код</string>
+    <string name="about_open_repo">Открыть на GitHub</string>
+    <string name="about_copy_repo">Скопировать ссылку</string>
+    <string name="about_license_title">Лицензия</string>
+    <string name="about_license">MIT. Можно свободно использовать, изменять и распространять при сохранении указания авторства. Полный текст — в файле LICENSE в репозитории.</string>
+    <string name="about_thanks_title">Под капотом</string>
+    <string name="about_thanks">Сторонних библиотек нет — только классы фреймворка Android.</string>
+    <string name="about_back">Назад</string>
+    <string name="about_copied">Ссылка скопирована</string>
+    <string name="about_copy_failed">Не удалось скопировать</string>
 </resources>

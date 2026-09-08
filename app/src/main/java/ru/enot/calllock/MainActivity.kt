@@ -115,6 +115,9 @@ class MainActivity : Activity() {
             // Очистка выполняется в фоновой очереди — обновляем экран следом.
             ui.postDelayed({ refresh() }, 200L)
         }
+        findViewById<Button>(R.id.btnAbout).setOnClickListener {
+            open(Intent(this, AboutActivity::class.java))
+        }
         findViewById<Button>(R.id.btnAdminOff).setOnClickListener {
             AdminLocker.removeAdmin(this)
             ui.postDelayed({ refresh() }, 400)

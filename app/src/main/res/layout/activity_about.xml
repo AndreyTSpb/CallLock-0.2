@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/ink" />
+
+        <TextView
+            android:id="@+id/tvAboutVersion"
+            style="@style/Status"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/Status"
+            android:text="@string/about_what" />
+
+        <TextView style="@style/Section" android:text="@string/about_author_title" />
+
+        <TextView
+            style="@style/Status"
+            android:textSize="16sp"
+            android:text="@string/about_author" />
+
+        <TextView
+            style="@style/Status"
+            android:textColor="@color/muted"
+            android:text="@string/about_copyright" />
+
+        <TextView style="@style/Section" android:text="@string/about_source_title" />
+
+        <TextView
+            android:id="@+id/tvRepoUrl"
+            style="@style/Status"
+            android:textSize="12sp"
+            android:textColor="@color/primary"
+            android:typeface="monospace" />
+
+        <Button
+            android:id="@+id/btnRepo"
+            style="@style/Action"
+            android:text="@string/about_open_repo" />
+
+        <Button
+            android:id="@+id/btnCopyRepo"
+            style="@style/Action"
+            android:text="@string/about_copy_repo" />
+
+        <TextView style="@style/Section" android:text="@string/about_license_title" />
+
+        <TextView
+            style="@style/Status"
+            android:text="@string/about_license" />
+
+        <TextView style="@style/Section" android:text="@string/about_thanks_title" />
+
+        <TextView
+            style="@style/Status"
+            android:textColor="@color/muted"
+            android:text="@string/about_thanks" />
+
+        <Button
+            android:id="@+id/btnAboutBack"
+            style="@style/Action"
+            android:layout_marginTop="16dp"
+            android:text="@string/about_back" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="24dp" />
+
+    </LinearLayout>
+</ScrollView>

@@ -170,6 +170,12 @@
             style="@style/Action"
             android:text="@string/btn_clear" />
 
+        <Button
+            android:id="@+id/btnAbout"
+            style="@style/Action"
+            android:layout_marginTop="16dp"
+            android:text="@string/btn_about" />
+
         <TextView style="@style/Section" android:text="@string/section_danger" />
 
         <Button
